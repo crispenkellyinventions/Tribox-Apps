@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+if [ "${1:-}" = remove ]; then
+  /usr/bin/tribox-tv-boot disable
+  systemctl disable tribox-tv.service
+  if [ -d /run/systemd/system ]; then
+    systemctl stop tribox-tv.service
+    systemctl start --no-block getty@tty1.service
+  fi
+fi
