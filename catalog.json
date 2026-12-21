@@ -22,14 +22,24 @@
     {
       "id": "pandora",
       "name": "Pandora",
-      "description": "Play your Pandora stations on the TV. Download the standalone app from the Tribox-Apps repository on GitHub.",
-      "version": "1.0.1"
+      "description": "Play your Pandora stations on the TV.",
+      "version": "1.0.1",
+      "package": {
+        "sha256": "4c263910f1c16d9ad1108ba5558f9788bf5437bde33acd785f9714090e841db5",
+        "web_url": "https://www.pandora.com/",
+        "icon": true
+      }
     },
     {
       "id": "youtube-music",
       "name": "YouTube Music",
-      "description": "Play songs and playlists from YouTube Music on the TV. Download the standalone app from the Tribox-Apps repository on GitHub.",
-      "version": "1.0.1"
+      "description": "Play songs and playlists from YouTube Music on the TV.",
+      "version": "1.0.1",
+      "package": {
+        "sha256": "6875734084235ae66d60c8d480783326a8f29f772838bf6fd242b4f17813a188",
+        "web_url": "https://music.youtube.com/",
+        "icon": true
+      }
     }
   ]
 }

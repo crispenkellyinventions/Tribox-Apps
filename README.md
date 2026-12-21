@@ -23,9 +23,12 @@ Each package includes the icon from its service's website.
 [Pandora icon source](https://www.pandora.com/img/pandora_favicon_144.png) ·
 [YouTube Music icon source](https://music.youtube.com/img/favicon_144.png)
 
-Select **Refresh** in Trit Store to see both listings. The store's **Available**
-label indicates that the app is listed. Use the package links above to download
-the apps.
+On Tribox TV 0.4.8 or later, open **Trit Store**, select an app's **Install**
+button, then select **Open**. Trit Store installs Chrome on the first app
+installation if needed. Use **Home** or **Back** on the paired phone remote
+to leave a music app.
+
+The links above are also available for manual installation.
 
 Both packages use Google Chrome. If Chrome is missing, download
 [Google Chrome for 64-bit Ubuntu on ARM](https://dl.google.com/linux/direct/google-chrome-stable_current_arm64.deb)
