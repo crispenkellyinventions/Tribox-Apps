@@ -76,3 +76,7 @@ From the repository root on a system with dpkg-deb installed, run:
 ```sh
 dpkg-deb --root-owner-group -Zxz -z6 --build package-root Tribox_TV_Update_0.3.0.deb
 ```
+
+## YouTube video app
+
+Install YouTube from Trit Store and open it from Home. Standalone package: [tribox-youtube_1.0.0_all.deb](downloads/tribox-youtube_1.0.0_all.deb). Build from source with `./store-apps/build-youtube downloads`.

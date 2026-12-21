@@ -1,0 +1,9 @@
+Package: tribox-youtube
+Version: 1.0.0
+Architecture: all
+Section: video
+Priority: optional
+Maintainer: Tribox
+Depends: tribox-tv-update, google-chrome-stable
+Description: YouTube for Tribox TV
+ Opens the official YouTube website on the TV.

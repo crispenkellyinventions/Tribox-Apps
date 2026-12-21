@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+output=${1:-downloads}
+mkdir -p "$output"
+root=$(mktemp -d)
+trap 'rm -rf "$root"' EXIT
+mkdir -p "$root/DEBIAN" "$root/usr/bin"
+install -m0644 "$source_dir/youtube-control" "$root/DEBIAN/control"
+sed -e 's|@APP@|youtube|g' -e 's|@TITLE@|YouTube|g' -e 's|@URL@|https://www.youtube.com/|g' -e 's|@OTHER_APP@|youtube-music|g' "$source_dir/browser-app.in" > "$root/usr/bin/tribox-youtube"
+chmod 0755 "$root/usr/bin/tribox-youtube"
+install -Dm0644 "$source_dir/icons/youtube.png" "$root/usr/share/pixmaps/tribox-youtube.png"
+dpkg-deb --root-owner-group -Zxz --build "$root" "$output/tribox-youtube_1.0.0_all.deb"
