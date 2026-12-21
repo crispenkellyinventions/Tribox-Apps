@@ -18,6 +18,18 @@
       "name": "Trit Store",
       "description": "Browse the Tribox app catalog and check the repository for new entries.",
       "version": "0.3.0"
+    },
+    {
+      "id": "pandora",
+      "name": "Pandora",
+      "description": "Play your Pandora stations on the TV. Download the standalone app from the Tribox-Apps repository on GitHub.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "youtube-music",
+      "name": "YouTube Music",
+      "description": "Play songs and playlists from YouTube Music on the TV. Download the standalone app from the Tribox-Apps repository on GitHub.",
+      "version": "1.0.0"
     }
   ]
 }

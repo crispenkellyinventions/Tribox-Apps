@@ -1,0 +1,45 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ]; then
+    printf 'Usage: %s OUTPUT_DIRECTORY\n' "$0" >&2
+    exit 2
+fi
+
+source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+output_dir=$1
+version=1.0.0
+mkdir -p -- "$output_dir"
+
+work_dir=$(mktemp -d)
+trap 'rm -rf -- "$work_dir"' EXIT
+trap 'exit 1' HUP INT TERM
+
+build_app() {
+    app=$1
+    title=$2
+    url=$3
+    other_app=$4
+    package="tribox-$app"
+    root="$work_dir/$package"
+    mkdir -p -- "$root/DEBIAN" "$root/usr/bin"
+    sed -e "s|@APP@|$app|g" -e "s|@TITLE@|$title|g" \
+        -e "s|@URL@|$url|g" -e "s|@OTHER_APP@|$other_app|g" \
+        "$source_dir/browser-app.in" > "$root/usr/bin/$package"
+    chmod 0755 "$root/usr/bin/$package"
+    cat > "$root/DEBIAN/control" <<EOF
+Package: $package
+Version: $version
+Architecture: all
+Section: sound
+Priority: optional
+Maintainer: Tribox
+Depends: tribox-tv-update, google-chrome-stable
+Description: $title for the Tribox TV
+ Opens the official $title website in its own browser window on the TV.
+EOF
+    dpkg-deb --root-owner-group -Zxz --build "$root" "$output_dir/${package}_${version}_all.deb"
+}
+
+build_app pandora Pandora 'https://www.pandora.com/' youtube-music
+build_app youtube-music 'YouTube Music' 'https://music.youtube.com/' pandora

@@ -1,0 +1,63 @@
+#!/bin/sh
+set -eu
+
+app='@APP@'
+title='@TITLE@'
+url='@URL@'
+other_app='@OTHER_APP@'
+unit="tribox-$app.service"
+console_unit=tribox-tv.service
+console_user=tribox-tv
+chrome=/usr/bin/google-chrome-stable
+
+fail() {
+    printf '%s\n' "$1" >&2
+    exit 1
+}
+
+case "$#:${1-}" in
+    '0:'|'1:stop') ;;
+    *) fail "Usage: ${0##*/} [stop]" ;;
+esac
+
+if [ "$(id -u)" -ne 0 ]; then
+    fail "Run sudo ${0##*/}${1:+ $1} on the Tribox."
+fi
+
+if [ "${1-}" = stop ]; then
+    if [ "$(systemctl show --property=LoadState --value "$unit")" = not-found ]; then
+        exit 0
+    fi
+    exec systemctl stop "$unit"
+fi
+
+if systemctl is-active --quiet "$unit"; then
+    printf '%s is already open.\n' "$title"
+    exit 0
+fi
+
+[ -x "$chrome" ] || fail "Install Google Chrome to open $title."
+systemctl is-active --quiet "$console_unit" || fail "Start the Tribox launcher first."
+
+console_uid=$(id -u "$console_user")
+runtime_dir="/run/user/$console_uid"
+display=
+for socket in "$runtime_dir"/wayland-*; do
+    [ -S "$socket" ] || continue
+    [ -z "$display" ] || fail "More than one Tribox display is running."
+    display=${socket##*/}
+done
+[ -n "$display" ] || fail "The Tribox display is still starting."
+
+exec systemd-run --quiet --collect --unit="$unit" --uid="$console_user" \
+    --property=Type=exec \
+    --property=KillMode=mixed \
+    --property="BindsTo=$console_unit" \
+    --property="After=$console_unit" \
+    --property="Conflicts=tribox-$other_app.service" \
+    --setenv="XDG_RUNTIME_DIR=$runtime_dir" \
+    --setenv="WAYLAND_DISPLAY=$display" \
+    --setenv=XDG_SESSION_TYPE=wayland \
+    --setenv="DBUS_SESSION_BUS_ADDRESS=unix:path=$runtime_dir/bus" \
+    -- "$chrome" --ozone-platform=wayland --no-first-run --no-default-browser-check \
+    "--user-data-dir=/var/lib/tribox-tv/.local/share/tribox-apps/$app" "--app=$url"
