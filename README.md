@@ -80,3 +80,7 @@ dpkg-deb --root-owner-group -Zxz -z6 --build package-root Tribox_TV_Update_0.3.0
 ## YouTube video app
 
 Install YouTube from Trit Store and open it from Home. Standalone package: [tribox-youtube_1.0.0_all.deb](downloads/tribox-youtube_1.0.0_all.deb). Build from source with `./store-apps/build-youtube downloads`.
+
+## Pop Arcade
+
+Optional arcade app: install **Pop Arcade** from Trit Store and open it from Home. Download and play original games with the Tribox remote. [Play Pop Arcade](https://crispenkellyinventions.github.io/Tribox-Apps/pop-arcade/) · [debian package](downloads/tribox-pop-arcade_1.0.0_all.deb) · [Arcade app notes and build instructions](store-apps/POP-ARCADE.md).

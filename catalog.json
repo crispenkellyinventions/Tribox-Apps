@@ -51,6 +51,17 @@
         "web_url": "https://www.youtube.com/",
         "icon": true
       }
+    },
+    {
+      "id": "pop-arcade",
+      "name": "Pop Arcade",
+      "description": "Download original games, build your local game library, and play with the Tribox remote.",
+      "version": "1.0.0",
+      "package": {
+        "sha256": "fa17da22fe11495134be3da83658107016a5dbc7c26382a5a31959a752044b65",
+        "web_url": "https://crispenkellyinventions.github.io/Tribox-Apps/pop-arcade/",
+        "icon": true
+      }
     }
   ]
 }
