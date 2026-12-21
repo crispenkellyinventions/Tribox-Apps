@@ -14,10 +14,14 @@ TV update. The catalog lists built-in apps and standalone downloads.
 
 ## Music app downloads
 
-| App | Standalone package |
-| --- | --- |
-| Pandora | [tribox-pandora_1.0.0_all.deb](https://raw.githubusercontent.com/crispenkellyinventions/Tribox-Apps/main/downloads/tribox-pandora_1.0.0_all.deb) |
-| YouTube Music | [tribox-youtube-music_1.0.0_all.deb](https://raw.githubusercontent.com/crispenkellyinventions/Tribox-Apps/main/downloads/tribox-youtube-music_1.0.0_all.deb) |
+| Icon | App | Standalone package |
+| --- | --- | --- |
+| <img src="store-apps/icons/pandora.png" alt="Pandora icon" width="48"> | Pandora | [tribox-pandora_1.0.1_all.deb](https://raw.githubusercontent.com/crispenkellyinventions/Tribox-Apps/main/downloads/tribox-pandora_1.0.1_all.deb) |
+| <img src="store-apps/icons/youtube-music.png" alt="YouTube Music icon" width="48"> | YouTube Music | [tribox-youtube-music_1.0.1_all.deb](https://raw.githubusercontent.com/crispenkellyinventions/Tribox-Apps/main/downloads/tribox-youtube-music_1.0.1_all.deb) |
+
+Each package includes the icon from its service's website.
+[Pandora icon source](https://www.pandora.com/img/pandora_favicon_144.png) ·
+[YouTube Music icon source](https://music.youtube.com/img/favicon_144.png)
 
 Select **Refresh** in Trit Store to see both listings. The store's **Available**
 label indicates that the app is listed. Use the package links above to download
@@ -34,11 +38,11 @@ sudo apt install ./google-chrome-stable_current_arm64.deb
 On the Tritium, install the package you downloaded from its directory.
 
 ```sh
-sudo apt install ./tribox-pandora_1.0.0_all.deb
+sudo apt install ./tribox-pandora_1.0.1_all.deb
 ```
 
 ```sh
-sudo apt install ./tribox-youtube-music_1.0.0_all.deb
+sudo apt install ./tribox-youtube-music_1.0.1_all.deb
 ```
 
 Run these commands while the Tribox launcher is up on the TV.

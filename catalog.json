@@ -23,13 +23,13 @@
       "id": "pandora",
       "name": "Pandora",
       "description": "Play your Pandora stations on the TV. Download the standalone app from the Tribox-Apps repository on GitHub.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "youtube-music",
       "name": "YouTube Music",
       "description": "Play songs and playlists from YouTube Music on the TV. Download the standalone app from the Tribox-Apps repository on GitHub.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

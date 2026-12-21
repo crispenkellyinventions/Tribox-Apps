@@ -8,7 +8,7 @@ fi
 
 source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 output_dir=$1
-version=1.0.0
+version=1.0.1
 mkdir -p -- "$output_dir"
 
 work_dir=$(mktemp -d)
@@ -27,6 +27,7 @@ build_app() {
         -e "s|@URL@|$url|g" -e "s|@OTHER_APP@|$other_app|g" \
         "$source_dir/browser-app.in" > "$root/usr/bin/$package"
     chmod 0755 "$root/usr/bin/$package"
+    install -Dm0644 "$source_dir/icons/$app.png" "$root/usr/share/pixmaps/$package.png"
     cat > "$root/DEBIAN/control" <<EOF
 Package: $package
 Version: $version
