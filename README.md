@@ -83,4 +83,5 @@ Install YouTube from Trit Store and open it from Home. Standalone package: [trib
 
 ## Pop Arcade
 
-Optional arcade app: install **Pop Arcade** from Trit Store and open it from Home. Download and play original games with the Tribox remote. [Play Pop Arcade](https://crispenkellyinventions.github.io/Tribox-Apps/pop-arcade/) · [debian package](downloads/tribox-pop-arcade_1.0.0_all.deb) · [Arcade app notes and build instructions](store-apps/POP-ARCADE.md).
+Optional arcade app: install **Pop Arcade** from Trit Store and open it from Home. Download and play original games with the Tribox remote. [Play Pop Arcade](https://crispenkellyinventions.github.io/Tribox-Apps/pop-arcade/) · [debian package](downloads/tribox-pop-arcade_1.0.1_all.deb) · [Arcade app notes and build instructions](store-apps/POP-ARCADE.md).
+

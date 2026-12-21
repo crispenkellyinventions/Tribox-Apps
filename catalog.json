@@ -56,9 +56,9 @@
       "id": "pop-arcade",
       "name": "Pop Arcade",
       "description": "Download original games, build your local game library, and play with the Tribox remote.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package": {
-        "sha256": "fa17da22fe11495134be3da83658107016a5dbc7c26382a5a31959a752044b65",
+        "sha256": "f81d0eeb5ee53749cb95bf37230ab5f53db59bb9dc8588ec2fc8f286828c8908",
         "web_url": "https://crispenkellyinventions.github.io/Tribox-Apps/pop-arcade/",
         "icon": true
       }

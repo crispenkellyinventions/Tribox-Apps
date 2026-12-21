@@ -9,4 +9,5 @@ cp -R "$project/store-apps/pop-arcade/DEBIAN" "$tmp/"
 mkdir -p "$tmp/usr/share/tribox-pop-arcade" "$tmp/usr/share/pixmaps"
 cp -R "$project/docs/pop-arcade/." "$tmp/usr/share/tribox-pop-arcade/"
 cp "$project/docs/pop-arcade/icon.png" "$tmp/usr/share/pixmaps/tribox-pop-arcade.png"
-dpkg-deb --root-owner-group -Zxz -z6 --build "$tmp" "$out/tribox-pop-arcade_1.0.0_all.deb"
+version=$(awk '/^Version: / {print $2}' "$tmp/DEBIAN/control")
+dpkg-deb --root-owner-group -Zxz -z6 --build "$tmp" "$out/tribox-pop-arcade_${version}_all.deb"

@@ -1,5 +1,5 @@
 "use strict";
-const name="pop-arcade-shell-v1";
+const name="pop-arcade-shell-v2";
 const shell=["./","index.html","style.css","engine.js","app.js","icon.png","game-catalog.json"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(name).then(cache=>cache.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("pop-arcade-shell-")&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
