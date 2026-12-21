@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "star-relay",
+      "name": "Star Relay",
+      "description": "Navigate a luminous maze, collect every star, then reach the exit.",
+      "version": "1.0.0",
+      "type": "relay",
+      "symbol": "\u2726",
+      "path": "games/star-relay.json",
+      "size": 182,
+      "sha256": "584f5cba19aeac3652756fa2da46317f4e8a2bc66790a4b6ff508aed5108e4e7"
+    },
+    {
+      "id": "signal-match",
+      "name": "Signal Match",
+      "description": "Reveal hidden signal pairs and clear the board in as few turns as possible.",
+      "version": "1.0.0",
+      "type": "match",
+      "symbol": "\u25c8",
+      "path": "games/signal-match.json",
+      "size": 170,
+      "sha256": "5a4a80cee5eb42e7e74d6d57f4bf5cdafb295d310b72dee2f471962cdfe7fc5d"
+    }
+  ]
+}

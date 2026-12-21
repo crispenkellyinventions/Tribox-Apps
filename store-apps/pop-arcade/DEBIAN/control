@@ -1,0 +1,10 @@
+Package: tribox-pop-arcade
+Version: 1.0.0
+Architecture: all
+Section: games
+Priority: optional
+Maintainer: Tribox
+Depends: tribox-tv-update (>= 0.4.10), google-chrome-stable
+Description: Pop Arcade for Tribox TV
+ Optional curated game library with downloadable original games.
+ Open with the Trit Store or from Tribox Home.

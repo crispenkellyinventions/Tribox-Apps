@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#111020">
+<title>Pop Arcade</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.png" alt=""><h1>POP <span>ARCADE</span></h1></div>
+  <p id="connection" role="status"></p>
+</header>
+<main>
+  <section id="library">
+    <div class="intro"><h2>Game library</h2><p>Download a game once, then play it whenever you're ready.</p></div>
+    <nav class="filters" aria-label="Filter games">
+      <button type="button" id="all" aria-pressed="true">All games</button><button type="button" id="downloaded" aria-pressed="false">Downloaded</button>
+    </nav>
+    <p id="status" role="status"></p>
+    <div id="games" class="games"></div>
+    <p class="tip">Use the Tribox remote's arrows and Select, or its touchpad and keyboard. Use Back to return to Tribox.</p>
+  </section>
+  <section id="play" hidden aria-labelledby="game-title">
+    <header class="play-header"><button id="library-back" type="button">‹ Game library</button><h2 id="game-title"></h2><button id="restart" type="button">Restart</button></header>
+    <p id="instructions"></p>
+    <div class="game-surface" id="surface" tabindex="0" aria-label="Game board. Use arrow keys or movement buttons. Press L for game library."></div>
+    <p id="game-status" role="status"></p>
+    <div class="move-controls" id="move-controls" aria-label="Move">
+      <button type="button" data-move="up" aria-label="Move up">↑</button>
+      <button type="button" data-move="left" aria-label="Move left">←</button>
+      <button type="button" data-move="down" aria-label="Move down">↓</button>
+      <button type="button" data-move="right" aria-label="Move right">→</button>
+    </div>
+    <button type="button" id="next" hidden>Next level</button>
+  </section>
+</main>
+</body>
+</html>
